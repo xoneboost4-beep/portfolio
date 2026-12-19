@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алексей Морозов — Ведущий игровой разработчик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e14;
+  --bg2:#0e1320;
+  --surface:rgba(255,255,255,.045);
+  --stroke:rgba(255,255,255,.09);
+  --text:#e8edf4;
+  --muted:#8b95a7;
+  --violet:#7c5cff;
+  --cyan:#00d4ff;
+  --pink:#ff5c8a;
+  --grad:linear-gradient(100deg,var(--violet),var(--cyan));
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',system-ui,sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:rgba(124,92,255,.35)}
+h1,h2,h3,.font-display{font-family:'Unbounded',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ---------- фон ---------- */
+.bg-grid{
+  position:fixed;inset:0;z-index:-3;
+  background-image:
+    linear-gradient(rgba(124,92,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,92,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 20%,transparent 75%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);z-index:-2;opacity:.5;pointer-events:none}
+.orb1{width:520px;height:520px;background:radial-gradient(circle,rgba(124,92,255,.5),transparent 65%);top:-160px;left:-120px;animation:float1 14s ease-in-out infinite}
+.orb2{width:460px;height:460px;background:radial-gradient(circle,rgba(0,212,255,.35),transparent 65%);top:20vh;right:-180px;animation:float2 18s ease-in-out infinite}
+.orb3{width:380px;height:380px;background:radial-gradient(circle,rgba(255,92,138,.22),transparent 65%);bottom:-140px;left:30vw;animation:float1 22s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,60px)}}
+
+/* ---------- навигация ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5vw;
+  transition:.35s;
+}
+nav.scrolled{
+  background:rgba(11,14,20,.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--stroke);
+  padding:12px 5vw;
+}
+.logo{font-family:'Unbounded';font-weight:800;font-size:20px;letter-spacing:.5px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+  padding:8px 14px;border-radius:10px;transition:.25s;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.burger{display:none;background:none;border:1px solid var(--stroke);border-radius:10px;color:var(--text);padding:8px 12px;font-size:18px;cursor:pointer}
+
+/* ---------- кнопки ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 30px;border-radius:14px;font-weight:600;font-size:15px;
+  text-decoration:none;cursor:pointer;border:none;transition:.3s;
+  font-family:'Inter';
+}
+.btn-primary{
+  background:var(--grad);color:#0b0e14;
+  box-shadow:0 8px 32px rgba(124,92,255,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(124,92,255,.5)}
+.btn-ghost{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--stroke);backdrop-filter:blur(8px);
+}
+.btn-ghost:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.55)}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 5vw 80px;position:relative;
+}
+.hero-inner{max-width:1120px;width:100%}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 18px;border-radius:100px;font-size:13.5px;font-weight:500;
+  background:var(--surface);border:1px solid var(--stroke);color:var(--muted);
+  margin-bottom:28px;backdrop-filter:blur(8px);
+}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 12px #3ddc84;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.hero h1{
+  font-size:clamp(38px,6.2vw,82px);
+  font-weight:800;line-height:1.06;letter-spacing:-1.5px;
+  margin-bottom:22px;
+}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{
+  font-size:clamp(17px,2.1vw,22px);color:var(--muted);
+  max-width:640px;font-weight:300;margin-bottom:40px;
+}
+.hero .lead b{color:var(--text);font-weight:600}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:70px}
+.stats{display:flex;gap:clamp(24px,4.5vw,64px);flex-wrap:wrap}
+.stat .num{
+  font-family:'Unbounded';font-size:clamp(28px,3.6vw,44px);font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat .lbl{color:var(--muted);font-size:14px;margin-top:2px}
+
+/* ---------- секции ---------- */
+section{padding:110px 5vw;position:relative}
+.section-head{max-width:1120px;margin:0 auto 64px}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono';font-size:13px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:14px;
+}
+.kicker::before{content:'';width:26px;height:2px;background:var(--grad);border-radius:2px}
+.section-head h2{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.15}
+.section-head p{color:var(--muted);margin-top:14px;max-width:560px;font-size:17px;font-weight:300}
+
+/* ---------- обо мне ---------- */
+.about-grid{
+  max-width:1120px;margin:0 auto;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:28px;
+}
+.card{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:22px;
+  padding:36px;backdrop-filter:blur(10px);transition:.35s;
+}
+.card:hover{border-color:rgba(124,92,255,.4);transform:translateY(-4px)}
+.about-text p{color:var(--muted);font-size:16.5px;font-weight:300;margin-bottom:16px}
+.about-text p b{color:var(--text);font-weight:600}
+.about-side{display:flex;flex-direction:column;gap:28px}
+.info-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--stroke)}
+.info-row:last-child{border-bottom:none}
+.info-row .k{color:var(--muted);font-size:14.5px}
+.info-row .v{font-weight:600;font-size:15px;text-align:right}
+
+/* ---------- навыки ---------- */
+.skills-wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.skill{margin-bottom:26px}
+.skill:last-child{margin-bottom:4px}
+.skill-top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.skill-top .pct{font-family:'JetBrains Mono';color:var(--cyan);font-size:13.5px}
+.bar{height:8px;border-radius:100px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{
+  display:block;height:100%;width:0;border-radius:100px;background:var(--grad);
+  transition:width 1.3s cubic-bezier(.22,.9,.3,1);
+  box-shadow:0 0 14px rgba(124,92,255,.55);
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{
+  padding:9px 16px;border-radius:100px;font-size:13.5px;font-weight:500;
+  background:var(--surface);border:1px solid var(--stroke);color:var(--muted);
+  transition:.25s;
+}
+.chip:hover{color:var(--text);border-color:rgba(0,212,255,.5);transform:translateY(-2px)}
+
+/* ---------- проекты ---------- */
+.projects{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project{
+  background:var(--surface);border:1px solid var(--stroke);border-radius:22px;
+  overflow:hidden;transition:.35s;cursor:pointer;position:relative;
+}
+.project:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.45);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.project .art{height:170px;position:relative;overflow:hidden}
+.project .art::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(11,14,20,.88));
+}
+.art1{background:radial-gradient(circle at 25% 30%,#7c5cff 0%,#1b1440 45%,#0b0e14 100%)}
+.art2{background:radial-gradient(circle at 75% 25%,#00d4ff 0%,#0a2a40 45%,#0b0e14 100%)}
+.art3{background:radial-gradient(circle at 50% 80%,#ff5c8a 0%,#3a1030 45%,#0b0e14 100%)}
+.art4{background:radial-gradient(circle at 20% 75%,#3ddc84 0%,#0e3a28 45%,#0b0e14 100%)}
+.art5{background:radial-gradient(circle at 80% 70%,#ffb347 0%,#3a2410 45%,#0b0e14 100%)}
+.art6{background:radial-gradient(circle at 35% 25%,#5c7cff 0%,#141b44 45%,#0b0e14 100%)}
+.project .art .glyph{
+  position:absolute;top:22px;left:24px;font-family:'JetBrains Mono';
+  font-size:13px;letter-spacing:1.5px;color:rgba(255,255,255,.85);z-index:2;
+}
+.project .body{padding:24px 26px 28px}
+.project h3{font-size:19px;font-weight:600;margin-bottom:10px;font-family:'Unbounded'}
+.project p{color:var(--muted);font-size:14.5px;font-weight:300;margin-bottom:18px;min-height:66px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-family:'JetBrains Mono';font-size:11.5px;padding:5px 11px;border-radius:8px;
+  background:rgba(124,92,255,.12);color:#b8a5ff;border:1px solid rgba(124,92,255,.25);
+}
+.project .stat-line{
+  margin-top:18px;padding-top:16px;border-top:1px dashed var(--stroke);
+  display:flex;justify-content:space-between;font-size:13px;color:var(--muted);
+}
+.project .stat-line b{color:var(--cyan);font-family:'JetBrains Mono'}
+
+/* ---------- опыт ---------- */
+.timeline{max-width:820px;margin:0 auto;position:relative}
+.timeline::before{
+  content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--violet),var(--cyan),transparent);
+}
+.t-item{position:relative;padding:0 0 46px 44px}
+.t-item:last-child{padding-bottom:0}
+.t-item .node{
+  position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;
+  background:var(--grad);box-shadow:0 0 16px rgba(124,92,255,.7);
+}
+.t-item .years{font-family:'JetBrains Mono';color:var(--cyan);font-size:13px;letter-spacing:1px}
+.t-item h3{font-size:19px;font-weight:600;margin:8px 0 4px;font-family:'Unbounded'}
+.t-item .company{color:var(--violet);font-size:14.5px;font-weight:500;margin-bottom:10px}
+.t-item p{color:var(--muted);font-size:15px;font-weight:300}
+
+/* ---------- контакты ---------- */
+.contact-box{
+  max-width:1120px;margin:0 auto;
+  background:
+    radial-gradient(1000px 380px at 85% 10%,rgba(0,212,255,.12),transparent 60%),
+    radial-gradient(800px 380px at 10% 90%,rgba(124,92,255,.16),transparent 60%),
+    var(--surface);
+  border:1px solid var(--stroke);border-radius:30px;
+  padding:clamp(40px,6vw,80px);text-align:center;position:relative;overflow:hidden;
+}
+.contact-box h2{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-1px;margin-bottom:18px}
+.contact-box p{color:var(--muted);max-width:520px;margin:0 auto 38px;font-size:17px;font-weight:300}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+footer{
+  padding:36px 5vw;border-top:1px solid var(--stroke);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  color:var(--muted);font-size:13.5px;
+}
+footer .mono{font-size:12.5px}
+
+/* ---------- анимации появления ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.9,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- адаптив ---------- */
+@media(max-width:960px){
+  .about-grid,.skills-wrap{grid-template-columns:1fr}
+  .projects{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .nav-links{
+    position:fixed;top:64px;right:12px;left:12px;flex-direction:column;
+    background:rgba(14,19,32,.96);border:1px solid var(--stroke);border-radius:18px;
+    padding:14px;display:none;backdrop-filter:blur(18px);
+  }
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .projects{grid-template-columns:1fr}
+  section{padding:80px 6vw}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<nav id="nav">
+  <div class="logo">&lt;<span>AM</span>/&gt;</div>
+  <ul class="nav-links" id="menu">
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#skills">Навыки</a></li>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#experience">Опыт</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Меню">☰</button>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner reveal">
+    <div class="pill"><span class="dot"></span> Открыт для интересных проектов</div>
+    <h1>Ведущий <span class="grad-text">игровой<br>разработчик</span> &amp; 3D-инженер</h1>
+    <p class="lead">
+      Привет! Я <b>Алексей Морозов</b> — создаю игры, движки и 3D-инструменты.
+      <b>9 лет</b> превращаю сложные механики в продукты, которые играют миллионы:
+      от аркад на Unity до кастомных Minecraft-миров и графических пайплайнов.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Смотреть проекты →</a>
+      <a href="#contact" class="btn btn-ghost">Связаться</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num"><span class="counter" data-target="9">0</span>+</div><div class="lbl">лет в геймдеве</div></div>
+      <div class="stat"><div class="num"><span class="counter" data-target="50">0</span>+</div><div class="lbl">выпущенных проектов</div></div>
+      <div class="stat"><div class="num"><span class="counter" data-target="12">0</span></div><div class="lbl">игр доведены до релиза</div></div>
+      <div class="stat"><div class="num"><span class="counter" data-target="3">0</span></div><div class="lbl">награды инди-фестивалей</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head reveal">
+    <div class="kicker">01 / Обо мне</div>
+    <h2>Код, который <span class="grad-text">ощущается</span> игроком</h2>
+    <p>Люблю точность архитектуры и скорость 60 FPS. Верю, что хороший геймдев — это математика, искусство и немного магии.</p>
+  </div>
+  <div class="about-grid">
+    <div class="card about-text reveal">
+      <p>Начинал с модов для Minecraft и самописных движков, сегодня — <b>ведущий разработчик</b> игровых продуктов: от прототипа и архитектуры до релиза в Steam и на мобильных платформах.</p>
+      <p>Специализируюсь на <b>Unity / C#</b> и <b>низкоуровневом C++</b>: производительность, сетевая синхронизация, процедурная генерация, шейдеры. Собираю команды, настраиваю пайплайны и довожу проекты до качества, за которое не стыдно.</p>
+      <p>В свободное время пишу 3D-инструменты для Blender, играю в ретро-аркады и развиваю собственный Minecraft-сервер с уникальными механиками.</p>
+    </div>
+    <div class="about-side">
+      <div class="card reveal">
+        <div class="info-row"><span class="k">Локация</span><span class="v">Москва / удалённо</span></div>
+        <div class="info-row"><span class="k">Специализация</span><span class="v">Gamedev · 3D · Tools</span></div>
+        <div class="info-row"><span class="k">Основной стек</span><span class="v">Unity · C# · C++</span></div>
+        <div class="info-row"><span class="k">Английский</span><span class="v">Upper-Intermediate</span></div>
+        <div class="info-row"><span class="k">Формат</span><span class="v">Проекты / full-time</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="kicker" style="margin-bottom:16px">Философия</div>
+        <p style="color:var(--muted);font-size:15.5px;font-weight:300">
+          «Профиль — это не строки кода, а <b style="color:var(--text)">играбельный опыт</b>.
+          Я оптимизирую не только draw calls, но и восторг от игры.»
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="kicker">02 / Навыки</div>
+    <h2>Технический <span class="grad-text">арсенал</span></h2>
+    <p>Инструменты, которыми пользуюсь каждый день — от движка до графического пайплайна.</p>
+  </div>
+  <div class="skills-wrap">
+    <div class="card reveal">
+      <div class="skill"><div class="skill-top"><span>Unity / C#</span><span class="pct">95%</span></div><div class="bar"><i data-w="95"></i></div></div>
+      <div class="skill"><div class="skill-top"><span>C++ / движки</span><span class="pct">88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+      <div class="skill"><div class="skill-top"><span>Шейдеры (HLSL / GLSL)</span><span class="pct">82%</span></div><div class="bar"><i data-w="82"></i></div></div>
+      <div class="skill"><div class="skill-top"><span>Сетевая синхронизация</span><span class="pct">78%</span></div><div class="bar"><i data-w="78"></i></div></div>
+    </div>
+    <div class="card reveal">
+      <div class="skill"><div class="skill-top"><span>Minecraft (Paper / Fabric / Bedrock)</span><span class="pct">90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+      <div class="skill"><div class="skill-top"><span>Blender / 3D-пайплайн</span><span class="pct">80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+      <div class="skill"><div class="skill-top"><span>Процедурная генерация</span><span class="pct">85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill"><div class="skill-top"><span>CI/CD и инструменты команды</span><span class="pct">72%</span></div><div class="bar"><i data-w="72"></i></div></div>
+    </div>
+    <div class="card reveal" style="grid-column:1/-1">
+      <div class="kicker" style="margin-bottom:18px">Технологии</div>
+      <div class="chips">
+        <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">C++20</span>
+        <span class="chip">Unreal Engine</span><span class="chip">OpenGL</span><span class="chip">DirectX 12</span>
+        <span class="chip">Vulkan</span><span class="chip">HLSL</span><span class="chip">GLSL</span>
+        <span class="chip">Blender API</span><span class="chip">Python</span><span class="chip">Java</span>
+        <span class="chip">Paper / Spigot</span><span class="chip">Fabric</span><span class="chip">Bedrock Addons</span>
+        <span class="chip">Blockbench</span><span class="chip">Git</span><span class="chip">Docker</span>
+        <span class="chip">Photon / Mirror</span><span class="chip">Steam API</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head reveal">
+    <div class="kicker">03 / Проекты</div>
+    <h2>Избранные <span class="grad-text">работы</span></h2>
+    <p>Несколько проектов, которыми горжусь. Полный список — по запросу.</p>
+  </div>
+  <div class="projects">
+    <div class="project reveal">
+      <div class="art art1"><span class="glyph">UNITY · C#</span></div>
+      <div class="body">
+        <h3>NEON DRIFT</h3>
+        <p>Аркадные гонки в стиле синтвейва: процедурные трассы, физика на грани возможного и саундтрек, который подстраивается под геймплей.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">ECS</span><span class="tag">Mobile</span></div>
+        <div class="stat-line"><span>Скачиваний</span><b>1 200 000+</b></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="art art2"><span class="glyph">C++ · OPENGL</span></div>
+      <div class="body">
+        <h3>VOXEL REALMS</h3>
+        <p>Собственный воксельный движок: безграничные миры, разрушаемая геометрия и глобальное освещение в реальном времени.</p>
+        <div class="tags"><span class="tag">C++20</span><span class="tag">OpenGL</span><span class="tag">Voxel</span></div>
+        <div class="stat-line"><span>Звёзд на GitHub</span><b>4 800</b></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="art art3"><span class="glyph">JAVA · PAPER</span></div>
+      <div class="body">
+        <h3>BATTLE BORN</h3>
+        <p>Minecraft-сервер с кастомными механиками: собственные боссы, RPG-классы, экономика и ивенты. Стабильная работа на 500+ игроках.</p>
+        <div class="tags"><span class="tag">Paper</span><span class="tag">Plugins</span><span class="tag">MySQL</span></div>
+        <div class="stat-line"><span>Пик онлайн</span><b>540 игроков</b></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="art art4"><span class="glyph">UNITY · C#</span></div>
+      <div class="body">
+        <h3>ECHOES OF AETHER</h3>
+        <p>Тактическая RPG с пошаговыми боями и процедурными подземельями. От демо на геймджеме до полноценного релиза в Steam.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">Steam</span><span class="tag">PC / Switch</span></div>
+        <div class="stat-line"><span>Оценка в Steam</span><b>92% Positive</b></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="art art5"><span class="glyph">PYTHON · BLENDER</span></div>
+      <div class="body">
+        <h3>FORGE TOOLS</h3>
+        <p>Пайплайн для 3D-ассетов: автоимпорт в движок, LOD-генерация, батч-экспорт и проверка качества моделей одной командой.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Blender API</span><span class="tag">DevTools</span></div>
+        <div class="stat-line"><span>Экономия времени</span><b>×6 на ассетах</b></div>
+      </div>
+    </div>
+    <div class="project reveal">
+      <div class="art art6"><span class="glyph">C# · MIRROR</span></div>
+      <div class="body">
+        <h3>ARENA PROTOCOL</h3>
+        <p>Многопользовательская PVP-арена: 60 тик-синхронизация, античит, матчмейкинг и рейтинговые сезоны.</p>
+        <div class="tags"><span class="tag">Netcode</span><span class="tag">Mirror</span><span class="tag">PvP</span></div>
+        <div class="stat-line"><span>Матчей сыграно</span><b>2 000 000+</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="kicker">04 / Опыт</div>
+    <h2>Профессиональный <span class="grad-text">путь</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="node"></div>
+      <div class="years">2021 — Н.В.</div>
+      <h3>Lead Game Developer</h3>
+      <div class="company">Nebula Interactive</div>
+      <p>Веду разработку двух игровых продуктов, архитектура движка, найм и менторство команды из 8 человек. Выпустили 3 проекта в Steam и на консолях.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="node"></div>
+      <div class="years">2018 — 2021</div>
+      <h3>Senior Unity Developer</h3>
+      <div class="company">Pixel Forge Studio</div>
+      <p>Геймплей и производительность мобильных игр (10M+ установок). Внедрил ассет-пайплайн, сокративший время подготовки контента в 6 раз.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="node"></div>
+      <div class="years">2015 — 2018</div>
+      <h3>Независимый разработчик</h3>
+      <div class="company">Indie / Freelance</div>
+      <p>Собственные игры, движки и заказная разработка. Первая игра в Steam, первые награды фестивалей и бесценный опыт всего цикла разработки.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="node"></div>
+      <div class="years">2013 — 2015</div>
+      <h3>Начало пути</h3>
+      <div class="company">Моды, серверы, первые шаги</div>
+      <p>Плагины и моды для Minecraft, самописные движки на C++, первые заказы. Понял, что игры — это моё навсегда.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box reveal">
+    <div class="kicker" style="justify-content:center">05 / Контакты</div>
+    <h2>Давайте создадим что-то <span class="grad-text">великое</span></h2>
+    <p>Открыт для интересных проектов, консультаций и сотрудничества. Отвечаю в течение суток.</p>
+    <div class="contact-links">
+      <a href="mailto:alex@example.dev" class="btn btn-primary">✉ alex@example.dev</a>
+      <a href="https://t.me/" target="_blank" class="btn btn-ghost">✈ Telegram</a>
+      <a href="https://github.com/" target="_blank" class="btn btn-ghost">⌥ GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Алексей Морозов. Сделано с ♥ к играм.</div>
+  <div class="mono">&lt;/html&gt; · 60 FPS · v2.0</div>
+</footer>
+
+<script>
+// навбар при скролле
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30));
+
+// бургер
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', () => menu.classList.toggle('open'));
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+
+// появление секций
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('visible');
+      // полосы навыков
+      en.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
+      // счётчики
+      en.target.querySelectorAll('.counter').forEach(c => {
+        const t = +c.dataset.target; let n = 0;
+        const step = Math.max(1, Math.ceil(t / 40));
+        const timer = setInterval(() => {
+          n = Math.min(t, n + step);
+          c.textContent = n;
+          if (n >= t) clearInterval(timer);
+        }, 28);
+      });
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// параллакс орбов
+addEventListener('scroll', () => {
+  const y = scrollY;
+  document.querySelector('.orb1').style.transform = `translateY(${y * .12}px)`;
+  document.querySelector('.orb2').style.transform = `translateY(${y * .08}px)`;
+}, { passive: true });
+
+// подсветка активного пункта меню
+const sections = [...document.querySelectorAll('section, header.hero')];
+const links = [...document.querySelectorAll('.nav-links a')];
+addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id || 'hero'; });
+  links.forEach(a => a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--text)' : '');
+}, { passive: true });
+</script>
+</body>
+</html>
